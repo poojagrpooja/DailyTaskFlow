@@ -1,0 +1,242 @@
+<!-- Health Insights Component -->
+<div class="health-insights-container" ng-app="healthInsightsApp">
+    <div ng-controller="healthInsightsController">
+        <div class="insights-header">
+            <h3>Health Insights & Recommendations</h3>
+        </div>
+
+        <!-- Food Suggestions Section -->
+        <div class="food-suggestions">
+            <h4>Recommended Foods</h4>
+            <div class="food-categories">
+                <div class="food-category" ng-repeat="category in foodCategories">
+                    <div class="category-header">
+                        <i class="fas" ng-class="category.icon"></i>
+                        <h5>{{category.name}}</h5>
+                    </div>
+                    <ul class="food-list">
+                        <li ng-repeat="food in category.foods">
+                            <span class="food-name">{{food.name}}</span>
+                            <span class="food-benefits">{{food.benefits}}</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vitamin Recommendations Section -->
+        <div class="vitamin-recommendations">
+            <h4>Essential Vitamins & Minerals</h4>
+            <div class="vitamin-grid">
+                <div class="vitamin-card" ng-repeat="vitamin in vitamins">
+                    <div class="vitamin-header">
+                        <h5>{{vitamin.name}}</h5>
+                        <span class="vitamin-type">{{vitamin.type}}</span>
+                    </div>
+                    <div class="vitamin-content">
+                        <p class="vitamin-benefits">{{vitamin.benefits}}</p>
+                        <div class="vitamin-sources">
+                            <strong>Best Sources:</strong>
+                            <ul>
+                                <li ng-repeat="source in vitamin.sources">{{source}}</li>
+                            </ul>
+                        </div>
+                        <div class="vitamin-daily-value">
+                            <strong>Daily Value:</strong> {{vitamin.dailyValue}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.health-insights-container {
+    padding: 20px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.insights-header {
+    margin-bottom: 30px;
+}
+
+.food-suggestions, .vitamin-recommendations {
+    margin-bottom: 40px;
+}
+
+.food-categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.food-category {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.category-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.food-list {
+    list-style: none;
+    padding: 0;
+}
+
+.food-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.food-name {
+    font-weight: 500;
+    color: #2c3e50;
+}
+
+.food-benefits {
+    font-size: 0.9em;
+    color: #666;
+    margin-left: 10px;
+}
+
+.vitamin-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.vitamin-card {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 4px solid #3b82f6;
+}
+
+.vitamin-header {
+    margin-bottom: 15px;
+}
+
+.vitamin-type {
+    font-size: 0.9em;
+    color: #666;
+    background: #e9ecef;
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+
+.vitamin-benefits {
+    margin-bottom: 15px;
+    color: #2c3e50;
+}
+
+.vitamin-sources ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 10px 0;
+}
+
+.vitamin-sources li {
+    padding: 3px 0;
+    color: #666;
+}
+
+.vitamin-daily-value {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+    color: #2c3e50;
+}
+</style>
+
+<script>
+angular.module('healthInsightsApp', [])
+  .controller('healthInsightsController', function($scope) {
+    $scope.foodCategories = [
+      {
+        name: 'Protein-Rich Foods',
+        icon: 'fa-drumstick-bite',
+        foods: [
+          { name: 'Salmon', benefits: 'Rich in omega-3 fatty acids and protein' },
+          { name: 'Greek Yogurt', benefits: 'High in protein and probiotics' },
+          { name: 'Quinoa', benefits: 'Complete protein with all essential amino acids' },
+          { name: 'Eggs', benefits: 'Excellent source of protein and choline' }
+        ]
+      },
+      {
+        name: 'Antioxidant-Rich Foods',
+        icon: 'fa-apple-alt',
+        foods: [
+          { name: 'Blueberries', benefits: 'High in antioxidants and vitamin C' },
+          { name: 'Spinach', benefits: 'Rich in iron and antioxidants' },
+          { name: 'Dark Chocolate', benefits: 'Contains flavonoids and antioxidants' },
+          { name: 'Green Tea', benefits: 'Rich in catechins and antioxidants' }
+        ]
+      },
+      {
+        name: 'Healthy Fats',
+        icon: 'fa-seedling',
+        foods: [
+          { name: 'Avocado', benefits: 'Rich in monounsaturated fats' },
+          { name: 'Nuts', benefits: 'Good source of healthy fats and protein' },
+          { name: 'Olive Oil', benefits: 'Contains heart-healthy monounsaturated fats' },
+          { name: 'Chia Seeds', benefits: 'High in omega-3 fatty acids' }
+        ]
+      }
+    ];
+
+    $scope.vitamins = [
+      {
+        name: 'Vitamin D',
+        type: 'Fat-Soluble Vitamin',
+        benefits: 'Essential for bone health, immune function, and mood regulation. Helps the body absorb calcium.',
+        sources: ['Sunlight exposure', 'Fatty fish (salmon, tuna)', 'Egg yolks', 'Fortified dairy products'],
+        dailyValue: '600-800 IU'
+      },
+      {
+        name: 'Vitamin C',
+        type: 'Water-Soluble Vitamin',
+        benefits: 'Powerful antioxidant that supports immune system, skin health, and iron absorption.',
+        sources: ['Citrus fruits', 'Bell peppers', 'Strawberries', 'Broccoli'],
+        dailyValue: '75-90 mg'
+      },
+      {
+        name: 'Vitamin B12',
+        type: 'Water-Soluble Vitamin',
+        benefits: 'Essential for nerve function, red blood cell formation, and DNA synthesis.',
+        sources: ['Animal products', 'Fortified cereals', 'Nutritional yeast', 'Dairy products'],
+        dailyValue: '2.4 mcg'
+      },
+      {
+        name: 'Omega-3 Fatty Acids',
+        type: 'Essential Fatty Acid',
+        benefits: 'Supports heart health, brain function, and reduces inflammation.',
+        sources: ['Fatty fish', 'Flaxseeds', 'Chia seeds', 'Walnuts'],
+        dailyValue: '250-500 mg'
+      },
+      {
+        name: 'Magnesium',
+        type: 'Mineral',
+        benefits: 'Supports muscle and nerve function, energy production, and bone health.',
+        sources: ['Leafy greens', 'Nuts and seeds', 'Whole grains', 'Dark chocolate'],
+        dailyValue: '310-420 mg'
+      },
+      {
+        name: 'Zinc',
+        type: 'Mineral',
+        benefits: 'Supports immune function, wound healing, and protein synthesis.',
+        sources: ['Oysters', 'Red meat', 'Pumpkin seeds', 'Legumes'],
+        dailyValue: '8-11 mg'
+      }
+    ];
+  });
+</script> 

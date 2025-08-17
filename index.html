@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Smart Task & Health Tracker  content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Smart Task & Health Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="light-theme">
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-tasks-alt"></i>
+                    <h1>TaskFlow</h1>
+                </div>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="active" data-tab="calendar">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Calendar</span>
+                    </li>
+                    <li data-tab="dashboard">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </li>
+                    <li data-tab="health">
+                        <i class="fas fa-heartbeat"></i>
+                        <span>Health</span>
+                    </li>
+                    <li data-tab="class">
+                        <i class="fas fa-chart-line"></i>
+                        <span>class</span>
+                    </li>
+                    <li data-tab="food-suggestions">
+                        <i class="fas fa-utensils"></i>
+                        <span>Food Suggestions</span>
+                    </li>
+                    <li data-tab="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="theme-toggle-container">
+                    <button id="theme-toggle" class="theme-toggle">
+                        <i class="fas fa-moon"></i>
+                        <span>Dark Mode</span>
+                    </button>
+                </div>
+                <div class="user-profile">
+                    <div class="avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-info">
+                        <p class="user-name">User</p>
+                        <p class="user-status">
+                            <i class="fas fa-circle"></i>
+                            <span>Online</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="main-header">
+                <div class="header-left">
+                    <h2 id="page-title">Calendar</h2>
+                    <p id="current-date"></p>
+                </div>
+                <div class="header-right">
+                    <div class="streak-badge">
+                        <i class="fas fa-trophy"></i>
+                        <span id="streak-count">0</span> day streak
+                    </div>
+                    <button id="reminder-btn" class="btn btn-outline">
+                        <i class="fas fa-bell"></i>
+                        <span>Reminders</span>
+                        <span id="reminder-count" class="badge">0</span>
+                    </button>
+                    <button id="quick-add-btn" class="btn btn-primary">
+                        <i class="fas fa-plus"></i>
+                        <span>Quick Add</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="content-container">
+                <!-- Calendar Tab -->
+                <section id="calendar-tab" class="tab-content active">
+                    <div class="calendar-container">
+                        <div class="calendar-wrapper">
+                            <div class="calendar-header">
+                                <div class="month-selector">
+                                    <button id="prev-month" class="btn btn-icon">
+                                        <i class="fas fa-chevron-left"></i>
+                                    </button>
+                                    <h3 id="month-year">May 2025</h3>
+                                    <button id="next-month" class="btn btn-icon">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                                <div class="calendar-view-options">
+                                    <button class="btn btn-sm btn-outline active" data-view="month">Month</button>
+                                    <button class="btn btn-sm btn-outline" data-view="week">Week</button>
+                                    <button class="btn btn-sm btn-outline" data-view="day">Day</button>
+                                </div>
+                            </div>
+                            <div class="weekdays">
+                                <div>Sun</div>
+                                <div>Mon</div>
+                                <div>Tue</div>
+                                <div>Wed</div>
+                                <div>Thu</div>
+                                <div>Fri</div>
+                                <div>Sat</div>
+                            </div>
+                            <div id="calendar-days" class="calendar-days"></div>
+                        </div>
+                        <div class="upcoming-events">
+                            <div class="upcoming-header">
+                                <h3>Upcoming Events</h3>
+                                <button id="view-all-events" class="btn btn-text">View All</button>
+                            </div>
+                            <div id="upcoming-events-list" class="events-list">
+                                <!-- Events will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="daily-schedule" class="daily-schedule">
+                        <div class="schedule-header">
+                            <div class="schedule-date">
+                                <h3>Schedule for <span id="selected-date-display">Today</span></h3>
+                                <p class="schedule-subtitle">Click on a time slot to add a new event or task</p>
+                            </div>
+                            <div class="schedule-actions">
+                                <button id="add-item-btn" class="btn btn-primary">
+                                    <i class="fas fa-plus"></i>
+                                    <span>Add Item</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="time-slots" class="time-slots">
+                            <!-- Time slots will be populated here -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Dashboard Tab -->
+                <section id="dashboard-tab" class="tab-content">
+                    <div class="dashboard-header">
+                        <h3>Performance Overview</h3>
+                        <div class="date-range-selector">
+                            <button class="btn btn-sm btn-outline active" data-range="week">This Week</button>
+                            <button class="btn btn-sm btn-outline" data-range="month">This Month</button>
+                            <button class="btn btn-sm btn-outline" data-range="year">This Year</button>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h4>Task Completion</h4>
+                                <div class="stat-value" id="completion-rate">0%</div>
+                                <div class="progress-bar">
+                                    <div class="progress" id="completion-progress" style="width: 0%"></div>
+                                </div>
+                                <p class="stat-description"><span id="completed-tasks">0</span> of <span id="total-tasks">0</span> tasks completed</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h4>Current Streak</h4>
+                                <div class="stat-value" id="dashboard-streak">0 days</div>
+                                <div class="streak-dots">
+                                    <div class="streak-dot"></div>
+                                    <div class="streak-dot"></div>
+                                    <div class="streak-dot"></div>
+                                    <div class="streak-dot"></div>
+                                    <div class="streak-dot"></div>
+                                    <div class="streak-dot"></div>
+                                    <div class="streak-dot"></div>
+                                </div>
+                                <p class="stat-description">Keep it up! You're on a roll.</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h4>Today's Progress</h4>
+                                <div class="stat-value" id="today-progress">0%</div>
+                                <div class="progress-bar">
+                                    <div class="progress" id="today-progress-bar" style="width: 0%"></div>
+                                </div>
+                                <p class="stat-description"><span id="today-completed">0</span> of <span id="today-total">0</span> tasks completed today</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h4>Productivity Score</h4>
+                                <div class="stat-value" id="productivity-score">0</div>
+                                <div class="progress-bar">
+                                    <div class="progress" id="productivity-progress" style="width: 0%"></div>
+                                </div>
+                                <p class="stat-description">Based on task completion and timing</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="charts-container">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h4>Weekly Task Completion</h4>
+                                <div class="chart-legend">
+                                    <div class="legend-item">
+                                        <div class="legend-color" style="background-color: rgba(206, 246, 59, 0.5);"></div>
+                                        <span>Tasks</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-color" style="background-color: rgba(197, 34, 34, 0.5);"></div>
+                                        <span>Completed</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="chart-content">
+                                <canvas id="weekly-chart" class="chart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h4>Monthly Productivity Trend</h4>
+                            </div>
+                            <div class="chart-content">
+                                <canvas id="monthly-chart" class="chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recent-tasks-container">
+                        <div class="recent-tasks-header">
+                            <h4>Recent Tasks</h4>
+                            <button id="view-all-tasks" class="btn btn-text">View All</button>
+                        </div>
+                        <div class="recent-tasks-table">
+                            <div class="table-header">
+                                <div class="table-cell">Task</div>
+                                <div class="table-cell">Date</div>
+                                <div class="table-cell">Status</div>
+                                <div class="table-cell">Actions</div>
+                            </div>
+                            <div id="recent-tasks" class="table-body">
+                                <!-- Recent tasks will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Health Tab -->
+                <section id="health-tab" class="tab-content">
+                    <div class="health-header">
+                        <h3>Health & Wellness Tracker</h3>
+                        <div class="health-tabs">
+                            <button class="health-tab-btn active" data-tab="activities">Daily Activities</button>
+                            <button class="health-tab-btn" data-tab="insights">Health Insights</button>
+                            <button class="health-tab-btn" data-tab="reports">Reports</button>
+                        </div>
+                    </div>
+
+                    <div class="health-stats-grid">
+                        <div class="health-stat-card">
+                            <div class="health-stat-icon">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div class="health-stat-content">
+                                <h4>Health Streak</h4>
+                                <div class="health-stat-value"><span id="health-streak">0</span> days</div>
+                                <div class="progress-bar">
+                                    <div class="progress" id="health-streak-progress" style="width: 0%"></div>
+                                </div>
+                                <p class="health-stat-description" id="health-streak-desc">Start your health streak today!</p>
+                            </div>
+                        </div>
+                        <div class="health-stat-card">
+                            <div class="health-stat-icon">
+                                <i class="fas fa-heartbeat"></i>
+                            </div>
+                            <div class="health-stat-content">
+                                <h4>Today's Health Score</h4>
+                                <div class="health-stat-value" id="health-progress">0%</div>
+                                <div class="progress-bar">
+                                    <div class="progress" id="health-progress-bar" style="width: 0%"></div>
+                                </div>
+                                <p class="health-stat-description"><span id="health-completed">0</span> of <span id="health-total">0</span> activities completed</p>
+                            </div>
+                        </div>
+                        <div class="health-stat-card">
+                            <div class="health-stat-icon">
+                                <i class="fas fa-sun"></i>
+                            </div>
+                            <div class="health-stat-content">
+                                <h4>Morning Routine</h4>
+                                <div class="health-stat-value" id="morning-progress">0%</div>
+                                <div class="progress-bar">
+                                    <div class="progress" id="morning-progress-bar" style="width: 0%"></div>
+                                </div>
+                                <p class="health-stat-description">Start your day right</p>
+                            </div>
+                        </div>
+                        <div class="health-stat-card">
+                            <div class="health-stat-icon">
+                                <i class="fas fa-moon"></i>
+                            </div>
+                            <div class="health-stat-content">
+                                <h4>Evening Routine</h4>
+                                <div class="health-stat-value" id="evening-progress">0%</div>
+                                <div class="progress-bar">
+                                    <div class="progress" id="evening-progress-bar" style="width: 0%"></div>
+                                </div>
+                                <p class="health-stat-description">End your day well</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="health-tab-content active" id="activities-tab">
+                        <div class="health-routines">
+                            <div class="health-routine-card morning-card">
+                                <div class="routine-header">
+                                    <div class="routine-title">
+                                        <i class="fas fa-sun"></i>
+                                        <h4>Morning Routine</h4>
+                                    </div>
+                                    <button id="complete-morning" class="btn btn-sm btn-outline">Mark All Complete</button>
+                                </div>
+                                <div id="morning-activities" class="health-activities">
+                                    <!-- Morning activities will be populated here -->
+                                </div>
+                                <div class="routine-footer">
+                                    <button id="add-morning-activity" class="btn btn-text">
+                                        <i class="fas fa-plus"></i>
+                                        <span>Add Activity</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="health-routine-card evening-card">
+                                <div class="routine-header">
+                                    <div class="routine-title">
+                                        <i class="fas fa-moon"></i>
+                                        <h4>Evening Routine</h4>
+                                    </div>
+                                    <button id="complete-evening" class="btn btn-sm btn-outline">Mark All Complete</button>
+                                </div>
+                                <div id="evening-activities" class="health-activities">
+                                    <!-- Evening activities will be populated here -->
+                                </div>
+                                <div class="routine-footer">
+                                    <button id="add-evening-activity" class="btn btn-text">
+                                        <i class="fas fa-plus"></i>
+                                        <span>Add Activity</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="health-tab-content" id="insights-tab">
+                        <div class="health-insights-grid">
+                            <div class="health-chart-card">
+                                <div class="health-chart-header">
+                                    <h4>Health Progress Trend</h4>
+                                </div>
+                                <div class="health-chart-content">
+                                    <canvas id="health-chart" class="chart"></canvas>
+                                </div>
+                            </div>
+                            <div class="health-metrics-card">
+                                <div class="health-metrics-header">
+                                    <h4>Health Metrics</h4>
+                                </div>
+                                <div class="health-metrics">
+                                    <div class="health-metric">
+                                        <div class="health-metric-icon">
+                                            <i class="fas fa-dumbbell"></i>
+                                        </div>
+                                        <div class="health-metric-content">
+                                            <h5>Exercise</h5>
+                                            <div class="health-metric-value">4/7 days</div>
+                                            <div class="progress-bar">
+                                                <div class="progress" style="width: 57%"></div>
+                                            </div>
+                                            <p class="health-metric-description">Try to exercise at least 5 days a week</p>
+                                        </div>
+                                    </div>
+                                    <div class="health-metric">
+                                        <div class="health-metric-icon">
+                                            <i class="fas fa-apple-alt"></i>
+                                        </div>
+                                        <div class="health-metric-content">
+                                            <h5>Nutrition</h5>
+                                            <div class="health-metric-value">85%</div>
+                                            <div class="progress-bar">
+                                                <div class="progress" style="width: 85%"></div>
+                                            </div>
+                                            <p class="health-metric-description">Healthy eating habits score</p>
+                                        </div>
+                                    </div>
+                                    <div class="health-metric">
+                                        <div class="health-metric-icon">
+                                            <i class="fas fa-bed"></i>
+                                        </div>
+                                        <div class="health-metric-content">
+                                            <h5>Sleep</h5>
+                                            <div class="health-metric-value">7.5 hrs</div>
+                                            <div class="progress-bar">
+                                                <div class="progress" style="width: 80%"></div>
+                                            </div>
+                                            <p class="health-metric-description">Aim for 7-9 hours of quality sleep</p>
+                                        </div>
+                                    </div>
+                                    <div class="health-metric">
+                                        <div class="health-metric-icon">
+                                            <i class="fas fa-heart"></i>
+                                        </div>
+                                        <div class="health-metric-content">
+                                            <h5>Overall Health</h5>
+                                            <div class="health-metric-value">Good</div>
+                                            <div class="progress-bar">
+                                                <div class="progress" style="width: 75%"></div>
+                                            </div>
+                                            <p class="health-metric-description">Based on your activity patterns</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="health-tips-container">
+                            <h4>Personalized Health Tips</h4>
+                            <div class="health-tips">
+                                <div class="health-tip morning-tip">
+                                    <div class="health-tip-icon">
+                                        <i class="fas fa-bolt"></i>
+                                    </div>
+                                    <div class="health-tip-content">
+                                        <h5>Morning Routine Tip</h5>
+                                        <p>Start your day with a glass of water and 5 minutes of stretching to boost your energy levels and improve circulation.</p>
+                                    </div>
+                                </div>
+                                <div class="health-tip evening-tip">
+                                    <div class="health-tip-icon">
+                                        <i class="fas fa-moon"></i>
+                                    </div>
+                                    <div class="health-tip-content">
+                                        <h5>Evening Routine Tip</h5>
+                                        <p>Avoid screen time at least 30 minutes before bed to improve sleep quality. Try reading or gentle stretching instead.</p>
+                                    </div>
+                                </div>
+                                <div class="health-tip nutrition-tip">
+                                    <div class="health-tip-icon">
+                                        <i class="fas fa-apple-alt"></i>
+                                    </div>
+                                    <div class="health-tip-content">
+                                        <h5>Nutrition Tip</h5>
+                                        <p>Aim to include at least 5 servings of fruits and vegetables in your daily diet for essential vitamins and minerals.</p>
+                                    </div>
+                                </div>
+                                <div class="health-tip exercise-tip">
+                                    <div class="health-tip-icon">
+                                        <i class="fas fa-dumbbell"></i>
+                                    </div>
+                                    <div class="health-tip-content">
+                                        <h5>Exercise Tip</h5>
+                                        <p>Even short bursts of activity throughout the day can add up. Try to incorporate 10-minute movement breaks into your schedule.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="health-tab-content" id="reports-tab">
+                        <div class="health-reports-container">
+                            <div class="health-report-card">
+                                <div class="health-report-header">
+                                    <h4>Weekly Health Report</h4>
+                                    <p>May 1 - May 7, 2025</p>
+                                </div>
+                                <div class="health-report-content">
+                                    <canvas id="weekly-health-chart" class="chart"></canvas>
+                                </div>
+                                <div class="health-report-summary">
+                                    <div class="summary-item">
+                                        <div class="summary-label">Overall Score</div>
+                                        <div class="summary-value">78%</div>
+                                    </div>
+                                    <div class="summary-item">
+                                        <div class="summary-label">Morning Routine</div>
+                                        <div class="summary-value">85%</div>
+                                    </div>
+                                    <div class="summary-item">
+                                        <div class="summary-label">Evening Routine</div>
+                                        <div class="summary-value">72%</div>
+                                    </div>
+                                    <div class="summary-item">
+                                        <div class="summary-label">Exercise</div>
+                                        <div class="summary-value">4/7 days</div>
+                                    </div>
+                                </div>
+                                <div class="health-report-footer">
+                                    <button class="btn btn-outline download-report">
+                                        <i class="fas fa-download"></i>
+                                        <span>Download Report</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="health-report-card">
+                                <div class="health-report-header">
+                                    <h4>Monthly Health Report</h4>
+                                    <p>May 2025</p>
+                                </div>
+                                <div class="health-report-content">
+                                    <canvas id="monthly-health-chart" class="chart"></canvas>
+                                </div>
+                                <div class="health-report-summary">
+                                    <div class="summary-item">
+                                        <div class="summary-label">Overall Score</div>
+                                        <div class="summary-value">82%</div>
+                                    </div>
+                                    <div class="summary-item">
+                                        <div class="summary-label">Morning Routine</div>
+                                        <div class="summary-value">88%</div>
+                                    </div>
+                                    <div class="summary-item">
+                                        <div class="summary-label">Evening Routine</div>
+                                        <div class="summary-value">76%</div>
+                                    </div>
+                                    <div class="summary-item">
+                                        <div class="summary-label">Exercise</div>
+                                        <div class="summary-value">18/30 days</div>
+                                    </div>
+                                </div>
+                                <div class="health-report-footer">
+                                    <button class="btn btn-outline download-report">
+                                        <i class="fas fa-download"></i>
+                                        <span>Download Report</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Food Suggestions Tab -->
+                <section id="food-suggestions-tab" class="tab-content">
+                    <div class="food-suggestions-container" ng-app="healthInsightsApp">
+                        <div ng-controller="healthInsightsController">
+                            <div class="food-suggestions-header">
+                                <h3>Food & Nutrition Recommendations</h3>
+                            </div>
+
+                            <div class="food-categories">
+                                <div class="food-category" ng-repeat="category in foodCategories">
+                                    <div class="category-header">
+                                        <i class="fas" ng-class="category.icon"></i>
+                                        <h5>{{category.name}}</h5>
+                                    </div>
+                                    <ul class="food-list">
+                                        <li ng-repeat="food in category.foods">
+                                            <span class="food-name">{{food.name}}</span>
+                                            <span class="food-benefits">{{food.benefits}}</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="vitamin-recommendations">
+                                <h4>Essential Vitamins & Minerals</h4>
+                                
+                                <!-- Search and Sort Controls -->
+                                <div class="vitamin-controls">
+                                    <div class="search-box">
+                                        <input type="text" ng-model="searchQuery" placeholder="Search vitamins...">
+                                        <button ng-if="searchQuery" ng-click="clearSearch()" class="clear-search">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </div>
+                                    <div class="time-frame-controls">
+                                        <button ng-class="{'active': timeFrame === 'daily'}" ng-click="changeTimeFrame('daily')">
+                                            Daily
+                                        </button>
+                                        <button ng-class="{'active': timeFrame === 'weekly'}" ng-click="changeTimeFrame('weekly')">
+                                            Weekly
+                                        </button>
+                                        <button ng-class="{'active': timeFrame === 'monthly'}" ng-click="changeTimeFrame('monthly')">
+                                            Monthly
+                                        </button>
+                                    </div>
+                                    <div class="sort-controls">
+                                        <button ng-click="sortVitamins('name')">
+                                            Nutrient <i class="fas" ng-class="getSortIcon('name')"></i>
+                                        </button>
+                                        <button ng-click="sortVitamins('type')">
+                                            Category <i class="fas" ng-class="getSortIcon('type')"></i>
+                                        </button>
+                                        <button ng-click="sortVitamins('dailyValue')">
+                                            Requirement <i class="fas" ng-class="getSortIcon('dailyValue')"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="vitamin-grid">
+                                    <div class="vitamin-card" ng-repeat="vitamin in vitamins | filter:filterVitamins | orderBy:sortBy:sortReverse">
+                                        <h3>{{vitamin.name}}</h3>
+                                        <p class="type">{{vitamin.type}}</p>
+                                        <p class="benefits">{{vitamin.benefits}}</p>
+                                        <div class="value">
+                                            <strong>{{timeFrame | uppercase}} Value:</strong> {{getValueByTimeFrame(vitamin)}}
+                                        </div>
+                                        <div class="sources">
+                                            <strong>Sources:</strong>
+                                            <ul>
+                                                <li ng-repeat="source in vitamin.sources">{{source}}</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Settings Tab -->
+                <section id="settings-tab" class="tab-content">
+                    <div class="settings-header">
+                        <h3>Settings</h3>
+                    </div>
+                    <div class="settings-container">
+                        <div class="settings-section">
+                            <h4>General Settings</h4>
+                            <div class="settings-options">
+                                <div class="settings-option">
+                                    <div class="settings-option-label">
+                                        <i class="fas fa-bell"></i>
+                                        <span>Notification Sounds</span>
+                                    </div>
+                                    <div class="toggle-switch">
+                                        <input type="checkbox" id="notification-sounds" checked>
+                                        <label for="notification-sounds"></label>
+                                    </div>
+                                </div>
+                                <div class="settings-option">
+                                    <div class="settings-option-label">
+                                        <i class="fas fa-volume-up"></i>
+                                        <span>Alarm Sound</span>
+                                    </div>
+                                    <select id="alarm-sound-select" class="settings-select">
+                                        <option value="default">Default Alarm</option>
+                                        <option value="gentle">Gentle Chime</option>
+                                        <option value="nature">Nature Sounds</option>
+                                        <option value="digital">Digital Beep</option>
+                                        <option value="urgent">Urgent Alert</option>
+                                    </select>
+                                </div>
+                                <div class="settings-option">
+                                    <div class="settings-option-label">
+                                        <i class="fas fa-clock"></i>
+                                        <span>Alarm Duration</span>
+                                    </div>
+                                    <select id="alarm-duration-select" class="settings-select">
+                                        <option value="5">5 seconds</option>
+                                        <option value="10" selected>10 seconds</option>
+                                        <option value="15">15 seconds</option>
+                                        <option value="30">30 seconds</option>
+                                        <option value="60">1 minute</option>
+                                    </select>
+                                </div>
+                                <div class="settings-option">
+                                    <div class="settings-option-label">
+                                        <i class="fas fa-clock"></i>
+                                        <span>24-Hour Time Format</span>
+                                    </div>
+                                    <div class="toggle-switch">
+                                        <input type="checkbox" id="time-format">
+                                        <label for="time-format"></label>
+                                    </div>
+                                </div>
+                                <div class="settings-option">
+                                    <div class="settings-option-label">
+                                        <i class="fas fa-calendar-alt"></i>
+                                        <span>Start Week on Monday</span>
+                                    </div>
+                                    <div class="toggle-switch">
+                                        <input type="checkbox" id="week-start">
+                                        <label for="week-start"></label>
+                                    </div>
+                                </div>
+                                <div class="settings-option">
+                                    <div class="settings-option-label">
+                                        <i class="fas fa-desktop"></i>
+                                        <span>Desktop Notifications</span>
+                                    </div>
+                                    <div class="toggle-switch">
+                                        <input type="checkbox" id="desktop-notifications" checked>
+                                        <label for="desktop-notifications"></label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="settings-section">
+                            <h4>Appearance</h4>
+                            <div class="settings-options">
+                                <div class="settings-option">
+                                    <div class="settings-option-label">
+                                        <i class="fas fa-moon"></i>
+                                        <span>Dark Mode</span>
+                                    </div>
+                                    <div class="toggle-switch">
+                                        <input type="checkbox" id="dark-mode">
+                                        <label for="dark-mode"></label>
+                                    </div>
+                                </div>
+                                <div class="settings-option">
+                                    <div class="settings-option-label">
+                                        <i class="fas fa-palette"></i>
+                                        <span>Theme Color</span>
+                                    </div>
+                                    <div class="color-picker">
+                                        <button class="color-option active" data-color="blue" style="background-color: #3b82f6;"></button>
+                                        <button class="color-option" data-color="green" style="background-color: #10b981;"></button>
+                                        <button class="color-option" data-color="purple" style="background-color: #8b5cf6;"></button>
+                                        <button class="color-option" data-color="pink" style="background-color: #ec4899;"></button>
+                                        <button class="color-option" data-color="orange" style="background-color: #f97316;"></button>
+                                    </div>
+                                </div>
+                                <div class="settings-option">
+                                    <div class="settings-option-label">
+                                        <i class="fas fa-text-height"></i>
+                                        <span>Font Size</span>
+                                    </div>
+                                    <div class="font-size-selector">
+                                        <button class="font-size-option" data-size="small">Small</button>
+                                        <button class="font-size-option active" data-size="medium">Medium</button>
+                                        <button class="font-size-option" data-size="large">Large</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="settings-section">
+                            <h4>Data Management</h4>
+                            <div class="settings-options">
+                                <div class="settings-option">
+                                    <div class="settings-option-label">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <span>Auto Backup</span>
+                                    </div>
+                                    <div class="toggle-switch">
+                                        <input type="checkbox" id="auto-backup" checked>
+                                        <label for="auto-backup"></label>
+                                    </div>
+                                </div>
+                                <div class="settings-option">
+                                    <div class="settings-option-label">
+                                        <i class="fas fa-history"></i>
+                                        <span>Backup Frequency</span>
+                                    </div>
+                                    <select id="backup-frequency" class="settings-select">
+                                        <option value="daily">Daily</option>
+                                        <option value="weekly" selected>Weekly</option>
+                                        <option value="monthly">Monthly</option>
+                                    </select>
+                                </div>
+                                <div class="settings-option">
+                                    <div class="settings-option-label">
+                                        <i class="fas fa-download"></i>
+                                        <span>Export Data</span>
+                                    </div>
+                                    <button class="btn btn-sm btn-outline">Export</button>
+                                </div>
+                                <div class="settings-option">
+                                    <div class="settings-option-label">
+                                        <i class="fas fa-trash-alt"></i>
+                                        <span>Clear All Data</span>
+                                    </div>
+                                    <button class="btn btn-sm btn-danger">Clear</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="add-item-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create New Item</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="item-title">Title</label>
+                    <input type="text" id="item-title" placeholder="Enter title">
+                </div>
+                <div class="form-group">
+                    <label>Type</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="type-event" name="item-type" value="event" checked>
+                            <label for="type-event">Event</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="type-birthday" name="item-type" value="birthday">
+                            <label for="type-birthday">Birthday</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="type-task" name="item-type" value="task">
+                            <label for="type-task">Task</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="start-time">Time</label>
+                    <div class="time-picker">
+                        <select id="start-hour">
+                            <!-- Hours will be populated here -->
+                        </select>
+                        <span>:</span>
+                        <select id="start-minute">
+                            <!-- Minutes will be populated here -->
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="item-description">Description</label>
+                    <textarea id="item-description" placeholder="Add details"></textarea>
+                </div>
+                <div id="location-group" class="form-group">
+                    <label for="item-location">Location</label>
+                    <input type="text" id="item-location" placeholder="Enter location">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="cancel-item" class="btn btn-outline">Cancel</button>
+                <button id="create-item" class="btn btn-primary">Create</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="reminder-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Reminders</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="reminders-list" class="reminders-list">
+                    <!-- Reminders will be populated here -->
+                </div>
+                <div class="empty-state" id="no-reminders">
+                    <i class="fas fa-bell-slash"></i>
+                    <p>No reminders set</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="sub-activities-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="sub-activity-title">Activity Details</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="sub-activities-list" class="sub-activities-list">
+                    <!-- Sub-activities will be populated here -->
+                </div>
+                <div class="form-group">
+                    <label for="new-sub-activity">Add Sub-Activity</label>
+                    <div class="input-with-button">
+                        <input type="text" id="new-sub-activity" placeholder="Enter sub-activity">
+                        <button id="add-sub-activity" class="btn btn-primary">Add</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary close-sub-activities">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="add-health-activity-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="health-activity-modal-title">Add Health Activity</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="health-activity-title">Activity Title</label>
+                    <input type="text" id="health-activity-title" placeholder="Enter activity title">
+                </div>
+                <div class="form-group">
+                    <label for="health-activity-description">Description (Optional)</label>
+                    <textarea id="health-activity-description" placeholder="Add description"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Reminder</label>
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="health-activity-reminder" checked>
+                        <label for="health-activity-reminder"></label>
+                        <span>Set a reminder for this activity</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="cancel-health-activity" class="btn btn-outline">Cancel</button>
+                <button id="save-health-activity" class="btn btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification" class="notification">
+        <div class="notification-content">
+            <i class="fas fa-bell"></i>
+            <div class="notification-text">
+                <h3 id="notification-title">Reminder</h3>
+                <p id="notification-message">It's time for your scheduled task!</p>
+            </div>
+            <button id="dismiss-notification" class="btn btn-icon">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <audio id="alarm-sound" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3"></audio>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="recent-tasks.js"></script>
+    <script src="health-insights.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
